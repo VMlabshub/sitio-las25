@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las primeras VeintiSInco · Programa por invitación</title>
+<meta name="description" content="Veinticinco negocios de Panamá elegidos para estrenar sitio web, pedidos por WhatsApp, reseñas y presencia ante buscadores y asistentes de IA.">
+<meta name="theme-color" content="#f3f2ee">
+<link rel="canonical" href="https://las25.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PA">
+<meta property="og:url" content="https://las25.com/">
+<meta property="og:title" content="Las primeras VeintiSInco · Programa por invitación">
+<meta property="og:description" content="Veinticinco negocios de Panamá elegidos para estrenar sitio web, pedidos por WhatsApp, reseñas y presencia ante buscadores y asistentes de IA.">
+<meta property="og:image" content="https://las25.com/assets/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Outfit";font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/outfit-latin.woff2) format("woff2")}</style>
+<style>
+  /* Una sola apariencia: papel, tinta y un rojo; el azul queda para enlaces y un detalle de la cuadrícula */
+  :root {
+    --papel: #f3f2ee;
+    --tinta: #0d0d0d;
+    --gris: #6c6a66;
+    --linea: rgba(13, 13, 13, .16);
+    --rojo: #e3261c;
+    --azul: #1f44e0;
+    --noche: #0d0d0d;
+    --claro: #f3f2ee;
+    --linea-noche: rgba(243, 242, 238, .2);
+    --fuente: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --margen: clamp(20px, 6vw, 96px);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--papel); color: var(--tinta); font-family: var(--fuente); font-size: 19px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: var(--azul); text-underline-offset: 5px; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+  p { text-wrap: pretty; }
+  .ancho { padding-inline: var(--margen); }
+  .cinta { font-size: 16px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* ---------- Logotipo ---------- */
+  .logo { display: inline-block; text-align: left; font-weight: 900; line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
+  .logo__arriba { display: block; font-size: .26em; font-weight: 800; letter-spacing: .02em; line-height: 1; margin: 0 0 .28em .04em; }
+  .logo__palabra { display: block; white-space: nowrap; }
+  .logo__si { position: relative; color: var(--rojo); }
+  .logo__nota { position: absolute; top: 96%; right: 50%; display: flex; align-items: flex-end; gap: .06em; white-space: nowrap; font-size: max(.2em, 14px); font-weight: 700; letter-spacing: 0; line-height: 1; text-transform: none; color: var(--rojo); }
+  .logo__nota svg { order: 2; width: 2.5em; height: 2.3em; margin: 0 -.5em .35em 0; overflow: visible; }
+  .logo__nota path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Portada ---------- */
+  .pista { height: 190vh; }
+  .portada { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 3.5vw, 40px) var(--margen) clamp(28px, 5vw, 56px); }
+  .portada__cab { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .portada .logo { font-size: clamp(42px, 13.2vw, 232px); margin: 6vh 0 max(.66em, 50px); transform: scale(calc(1 - var(--p, 0) * .12)); transform-origin: left center; }
+  .portada__frase { max-width: 23em; font-size: clamp(22px, 2.5vw, 36px); font-weight: 500; line-height: 1.22; margin-top: clamp(20px, 3vh, 36px); }
+  .tachado { position: relative; white-space: nowrap; color: color-mix(in srgb, var(--tinta) calc(100% - var(--t, 0) * 55%), var(--papel)); }
+  .tachado::after { content: ""; position: absolute; left: -2%; top: 54%; height: .11em; width: calc(var(--t, 0) * 104%); background: var(--rojo); border-radius: 1em; }
+  .nuevo { font-weight: 800; color: var(--rojo); opacity: var(--n, 0); display: inline-block; transform: translateY(calc((1 - var(--n, 0)) * .35em)); }
+  .baja { font-size: 26px; line-height: 1; color: var(--gris); opacity: calc(1 - var(--p, 0) * 4); }
+
+  /* ---------- La pregunta ---------- */
+  .pregunta { background: var(--noche); color: var(--claro); height: 260vh; }
+  .pregunta__fija { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: clamp(20px, 4vh, 44px); padding: 64px var(--margen); }
+  .pregunta h2 { font-size: clamp(44px, 9.4vw, 168px); font-weight: 900; letter-spacing: -.04em; line-height: .92; }
+  .pregunta h2 span { display: inline-block; opacity: calc(.18 + var(--a, 0) * .82); }
+  .quizas { font-size: clamp(34px, 5.4vw, 92px); font-weight: 800; color: var(--rojo); line-height: 1; opacity: var(--b, 0); transform: translateX(calc((1 - var(--b, 0)) * -24px)); }
+  .pregunta p { max-width: 34em; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.42; opacity: var(--c, 0); transform: translateY(calc((1 - var(--c, 0)) * 22px)); }
+
+  /* ---------- Tres momentos ---------- */
+  .momentos { height: 330vh; }
+  .momentos__fija { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 6vw, 96px); align-items: center; padding: 64px var(--margen); }
+  .momentos__titulos { display: grid; gap: .06em; font-size: clamp(46px, 8.4vw, 150px); font-weight: 900; letter-spacing: -.04em; line-height: .96; }
+  .momentos__titulos span { color: color-mix(in srgb, var(--tinta) 14%, var(--papel)); transition: color .35s ease-out; }
+  .momentos__titulos span.es { color: var(--tinta); }
+  .momentos__textos { position: relative; min-height: 13em; }
+  .momentos__textos p { position: absolute; inset: 0 0 auto; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.42; opacity: 0; transform: translateY(18px); transition: opacity .35s ease-out, transform .35s ease-out; }
+  .momentos__textos p.es { opacity: 1; transform: none; }
+
+  /* ---------- Los 25 ---------- */
+  .cupos { background: var(--noche); color: var(--claro); height: 240vh; }
+  .cupos__fija { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; padding: 64px var(--margen); }
+  .cupos h2 { font-size: clamp(40px, 6.2vw, 108px); font-weight: 900; letter-spacing: -.035em; }
+  .cupos p { margin-top: 22px; max-width: 26em; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.42; color: color-mix(in srgb, var(--claro) 82%, var(--noche)); }
+  .rejilla { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, 1vw, 12px); max-width: 620px; width: 100%; justify-self: end; font-variant-numeric: tabular-nums; }
+  .rejilla span { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--linea-noche); border-radius: 12%; font-size: clamp(16px, 2vw, 28px); font-weight: 700; color: color-mix(in srgb, var(--claro) 34%, var(--noche)); transition: background .25s ease-out, color .25s ease-out, border-color .25s ease-out; }
+  .rejilla span.on { background: var(--claro); border-color: var(--claro); color: var(--noche); }
+  .rejilla span.tu { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+
+  /* ---------- Qué recibe ---------- */
+  .recibe { padding: clamp(88px, 13vw, 180px) var(--margen); }
+  .recibe h2 { font-size: clamp(40px, 6.2vw, 108px); font-weight: 900; letter-spacing: -.035em; max-width: 9em; }
+  .recibe ol { list-style: none; padding: 0; margin-top: clamp(40px, 6vw, 80px); border-top: 2px solid var(--tinta); counter-reset: n; }
+  .recibe li { counter-increment: n; display: grid; grid-template-columns: 3.4em minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px clamp(16px, 3vw, 48px); align-items: baseline; padding: clamp(18px, 2.2vw, 30px) 0; border-bottom: 1px solid var(--linea); }
+  .recibe li::before { content: counter(n, decimal-leading-zero); font-size: 17px; font-weight: 700; color: var(--rojo); font-variant-numeric: tabular-nums; }
+  .recibe h3 { font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -.02em; line-height: 1.08; }
+  .recibe li p { color: var(--gris); font-size: clamp(18px, 1.45vw, 21px); }
+  .recibe li p b { color: var(--tinta); font-weight: 700; }
+
+  /* ---------- Preguntas ---------- */
+  .dudas { padding: 0 var(--margen) clamp(88px, 13vw, 180px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+  .dudas h2 { font-size: clamp(40px, 5.4vw, 92px); font-weight: 900; letter-spacing: -.035em; position: sticky; top: calc(32px + env(safe-area-inset-top, 0px)); }
+  .dudas details { border-bottom: 1px solid var(--linea); }
+  .dudas details:first-child { border-top: 2px solid var(--tinta); }
+  .dudas summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding: 22px 0; font-size: clamp(21px, 2vw, 29px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .dudas summary::-webkit-details-marker { display: none; }
+  .dudas summary::after { content: "+"; flex: none; font-weight: 500; color: var(--rojo); font-size: 1.25em; line-height: .8; transition: transform .2s ease-out; }
+  .dudas details[open] summary::after { transform: rotate(45deg); }
+  .dudas summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 4px; }
+  .dudas details p { padding: 0 0 26px; max-width: 36em; font-size: clamp(18px, 1.5vw, 21px); }
+  .precio { font-weight: 800; color: var(--rojo); white-space: nowrap; }
+
+  /* ---------- Cierre ---------- */
+  .cierre { background: var(--rojo); color: #fff; padding: clamp(88px, 14vw, 200px) var(--margen); }
+  .cierre h2 { font-size: clamp(46px, 9.4vw, 168px); font-weight: 900; letter-spacing: -.04em; line-height: .92; }
+  .cierre p { margin-top: clamp(22px, 3vw, 40px); max-width: 26em; font-size: clamp(21px, 2.1vw, 30px); line-height: 1.32; font-weight: 500; }
+  .pie { background: var(--noche); color: var(--claro); padding: clamp(40px, 6vw, 72px) var(--margen); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+  .pie .logo { font-size: clamp(34px, 5vw, 64px); padding-bottom: max(.66em, 50px); }
+  .pie p { font-size: 17px; color: color-mix(in srgb, var(--claro) 74%, var(--noche)); }
+
+  @media (max-width: 820px) {
+    .pista { height: 170vh; }
+    .portada .logo { margin-top: 9vh; }
+    .momentos__fija, .cupos__fija, .dudas { grid-template-columns: minmax(0, 1fr); }
+    .momentos__fija { align-content: center; gap: 28px; }
+    .momentos__textos { min-height: 15em; }
+    .cupos__fija { align-content: center; }
+    .rejilla { justify-self: start; max-width: 440px; }
+    .dudas h2 { position: static; }
+    .recibe li { grid-template-columns: 2.6em minmax(0, 1fr); }
+    .recibe li p { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pista, .pregunta, .momentos, .cupos { height: auto; }
+    .portada, .pregunta__fija, .momentos__fija, .cupos__fija { position: static; }
+    .momentos__titulos span { color: var(--tinta); }
+    .momentos__textos { min-height: 0; display: grid; gap: 20px; }
+    .momentos__textos p { position: static; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="pista" data-acto="portada">
+  <header class="portada">
+    <div class="portada__cab cinta"><span>Programa por invitación</span><span>Panamá · 2026</span></div>
+    <div>
+      <h1 class="logo" aria-label="Las primeras VeintiSInco. Super Intelligence.">
+        <span class="logo__arriba" aria-hidden="true">Las primeras</span>
+        <span class="logo__palabra" aria-hidden="true">Veinti<span class="logo__si">SI<span class="logo__nota"><svg viewBox="0 0 50 46"><path d="M3 40C26 41 41 30 43 6"/><path d="M33 15 43.5 5 50 18"/></svg>Super Intelligence</span></span>nco</span>
+      </h1>
+      <p class="portada__frase">Veinticinco negocios elegidos para estrenar una presencia digital hecha con herramientas de <span class="tachado">inteligencia artificial</span> <span class="nuevo">Super Inteligencia.</span></p>
+    </div>
+    <p class="baja" aria-hidden="true">↓</p>
+  </header>
+</div>
+
+<section class="pregunta" data-acto="pregunta">
+  <div class="pregunta__fija">
+    <h2><span>¿Es solo una</span> <span>landing page?</span></h2>
+    <div class="quizas">Quizás.</div>
+    <p>Aunque cuesta llamarla así cuando es lo primero que ve un cliente antes de decidir si entra, pide o sigue de largo. Todo entra primero por la vista, y hoy muchos negocios con buen producto le muestran al mundo un perfil de Instagram y la foto de un menú que hay que ampliar con dos dedos.</p>
+  </div>
+</section>
+
+<section class="momentos" data-acto="momentos">
+  <div class="momentos__fija">
+    <h2 class="momentos__titulos"><span>Te encuentra</span><span>Te compra</span><span>Regresa</span></h2>
+    <div class="momentos__textos">
+      <p>Tu horario, tu dirección, tu carta y tus precios quedan escritos en el formato que leen Google, Maps y los asistentes de IA, de manera que cuando alguien les pregunte por un negocio como el tuyo tengan de dónde sacar tu nombre.</p>
+      <p>El cliente arma su pedido desde la carta y te llega completo por WhatsApp, con cantidades y total, lo que ahorra el ida y vuelta de «¿qué tienen?» y «¿a cómo?».</p>
+      <p>Un código en el mostrador lo lleva a dejar su opinión en Google, y una tarjeta de lealtad en su teléfono le avisa cuando tienes algo nuevo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cupos" data-acto="cupos">
+  <div class="cupos__fija">
+    <div>
+      <h2>Son 25 en esta primera etapa.</h2>
+      <p>Cada sitio se arma con las fotos, la carta y el producto real de su negocio, y eso solo sale bien cuando se hace con pocos a la vez. Los negocios se eligen uno por uno y reciben una invitación.</p>
+    </div>
+    <div class="rejilla" id="rejilla" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="recibe">
+  <h2>Qué recibe cada negocio</h2>
+  <ol>
+    <li><h3>Sitio web propio</h3><p>Con una portada animada que se construye a partir de <b>tu producto y tus fotos</b>, en una dirección como tunegocio.las25.com.</p></li>
+    <li><h3>Carta o catálogo completo</h3><p>Todos tus productos con precio, ordenados por secciones y cómodos de leer en el teléfono.</p></li>
+    <li><h3>Pedidos por WhatsApp</h3><p>El cliente elige, el sitio suma y el mensaje te llega listo para confirmar.</p></li>
+    <li><h3>Todo enlazado</h3><p>Cómo llegar en Maps, tu Instagram y tu servicio de delivery, a un toque.</p></li>
+    <li><h3>Preparado para buscadores y asistentes de IA</h3><p>Los datos de tu negocio y de tu carta van en el formato que ellos leen. <b>Que te recomienden depende también de tus reseñas.</b></p></li>
+    <li><h3>Código QR de reseñas</h3><p>Una tarjeta para la mesa o la caja que lleva directo a opinar en Google.</p></li>
+    <li><h3>Tus números</h3><p>Cuántas personas visitaron el sitio, cuántos pedidos salieron hacia WhatsApp y cuántas leyeron el código, en un resumen que solo ves tú.</p></li>
+    <li><h3>Tarjeta de lealtad, si la quieres</h3><p>Se guarda en el teléfono del cliente y permite avisarle de promociones.</p></li>
+  </ol>
+</section>
+
+<section class="dudas">
+  <h2>Antes de que preguntes</h2>
+  <div>
+    <details open><summary>¿Cuántos negocios entran?</summary><p>Veinticinco en esta primera etapa.</p></details>
+    <details><summary>¿Por qué me eligieron?</summary><p>Porque tu negocio ya tiene vida propia: publicas contenido genuino, se nota actividad y clientela, y hay espacio para crecer. Se valoran la creatividad y las ganas de emprender.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>El consumo de las herramientas de IA, el material gráfico y el resto de lo que incluye el programa está subvencionado. Si decides participar, tu parte es un pago único de <span class="precio">$350</span>.</p></details>
+    <details><summary>¿Hay mensualidad?</summary><p>El programa no cobra mensualidad. Tu sitio arranca en una dirección de las25.com; cuando lo pases a tu propio dominio, el dominio y el alojamiento se pagan por año y los administras tú mismo. Si prefieres que nos encarguemos del soporte o quieres cambios en el diseño, lo acordamos como un servicio adicional. La tarjeta de lealtad es opcional y su costo mensual lo cobra el proveedor.</p></details>
+    <details><summary>¿Qué tengo que poner yo?</summary><p>Tu carta o catálogo con precios, las fotos que ya tienes y tu visto bueno antes de publicar.</p></details>
+    <details><summary>¿Qué es eso de Super Inteligencia?</summary><p>Es usar varias herramientas de inteligencia artificial juntas y con criterio, cada una en lo que hace bien: imágenes, video y texto. De ahí sale el SI de VeintiSInco, y sí, la falta de ortografía es a propósito.</p></details>
+    <details><summary>¿Quién está detrás?</summary><p>Un profesional con trayectoria en gobernanza, inteligencia artificial y gestión de empresas, convencido de que un negocio puede mejorar mucho la experiencia de sus clientes y crecer cuando aprovecha bien las herramientas de inteligencia artificial que hoy tiene al alcance. La invitación te llega de su parte, por WhatsApp.</p></details>
+  </div>
+</section>
+
+<section class="cierre">
+  <h2>¿Te llegó la invitación?</h2>
+  <p>Responde ese mensaje y te mostramos cómo se vería tu negocio antes de que decidas.</p>
+</section>
+
+<footer class="pie">
+  <div class="logo" role="img" aria-label="Las primeras VeintiSInco">
+    <span class="logo__arriba" aria-hidden="true">Las primeras</span>
+    <span class="logo__palabra" aria-hidden="true">Veinti<span class="logo__si">SI<span class="logo__nota"><svg viewBox="0 0 50 46"><path d="M3 40C26 41 41 30 43 6"/><path d="M33 15 43.5 5 50 18"/></svg>Super Intelligence</span></span>nco</span>
+  </div>
+  <p>las25.com · Panamá, 2026</p>
+</footer>
+
+<script>
+(function () {
+  var d = document, actos = [].slice.call(d.querySelectorAll('[data-acto]'));
+  var rejilla = d.getElementById('rejilla'), celdas = [], TU = 17;
+  for (var i = 1; i <= 25; i++) { var s = d.createElement('span'); s.textContent = (i < 10 ? '0' : '') + i; rejilla.appendChild(s); celdas.push(s); }
+  var titulos = [].slice.call(d.querySelectorAll('.momentos__titulos span')), textos = [].slice.call(d.querySelectorAll('.momentos__textos p'));
+  var calma = matchMedia('(prefers-reduced-motion: reduce)').matches, pendiente = false;
+  function limitar(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function tramo(p, a, b) { return limitar((p - a) / (b - a)); }
+
+  function pintar() {
+    pendiente = false;
+    var alto = innerHeight;
+    actos.forEach(function (el) {
+      var r = el.getBoundingClientRect(), recorrido = r.height - alto;
+      var p = calma || recorrido <= 0 ? 1 : limitar(-r.top / recorrido), st = el.style;
+      switch (el.getAttribute('data-acto')) {
+        case 'portada':
+          st.setProperty('--p', p.toFixed(3)); st.setProperty('--t', tramo(p, .12, .5).toFixed(3)); st.setProperty('--n', tramo(p, .5, .72).toFixed(3)); break;
+        case 'pregunta':
+          // entra un poco antes de fijarse, para que la pregunta se encienda mientras sube
+          var q = calma ? 1 : limitar((alto * .6 - r.top) / (recorrido + alto * .6));
+          st.setProperty('--a', tramo(q, .02, .3).toFixed(3)); st.setProperty('--b', tramo(q, .36, .5).toFixed(3)); st.setProperty('--c', tramo(q, .56, .74).toFixed(3)); break;
+        case 'momentos':
+          var k = Math.min(2, Math.floor(p * 3));
+          titulos.forEach(function (t, j) { t.classList.toggle('es', calma || j === k); });
+          textos.forEach(function (t, j) { t.classList.toggle('es', calma || j === k); }); break;
+        case 'cupos':
+          var n = calma ? 25 : Math.round(tramo(p, .04, .8) * 25);
+          celdas.forEach(function (c, j) { c.classList.toggle('on', j < n); c.classList.toggle('tu', j === TU - 1 && n >= 25); }); break;
+      }
+    });
+  }
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
+  pintar();
+})();
+</script>
+</body>
+</html>
